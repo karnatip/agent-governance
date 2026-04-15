@@ -1,0 +1,51 @@
+<svg width="1200" height="420" viewBox="0 0 1200 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="40" x2="1120" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#08131B"/>
+      <stop offset="0.55" stop-color="#112431"/>
+      <stop offset="1" stop-color="#091219"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#74D1C6"/>
+      <stop offset="1" stop-color="#B7F0E8"/>
+    </linearGradient>
+    <linearGradient id="warn" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F2B35D"/>
+      <stop offset="1" stop-color="#F7DFAC"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="420" rx="28" fill="url(#bg)"/>
+
+  <text x="56" y="58" fill="#74D1C6" font-family="Arial, sans-serif" font-size="16" letter-spacing="3">AGENT GOVERNANCE DEMO</text>
+  <text x="56" y="104" fill="#E8F1F4" font-family="Georgia, serif" font-size="34">Conceptual Overview</text>
+  <text x="56" y="138" fill="#A4B7BF" font-family="Arial, sans-serif" font-size="18">This demo shows how governed LangChain agents are evaluated before they can execute risky or sensitive actions.</text>
+
+  <rect x="56" y="186" width="292" height="144" rx="22" fill="#081118" fill-opacity="0.86" stroke="#29404B"/>
+  <text x="84" y="218" fill="#74D1C6" font-family="Arial, sans-serif" font-size="14" letter-spacing="2">1. AGENTS</text>
+  <text x="84" y="256" fill="#E8F1F4" font-family="Arial, sans-serif" font-size="19">Triage Agent</text>
+  <text x="84" y="284" fill="#E8F1F4" font-family="Arial, sans-serif" font-size="19">Coverage Review Agent</text>
+  <text x="84" y="312" fill="#E8F1F4" font-family="Arial, sans-serif" font-size="19">Provider Verification Agent</text>
+
+  <path d="M370 258H500" stroke="#74D1C6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M488 246L500 258L488 270" stroke="#74D1C6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="500" y="162" width="320" height="192" rx="22" fill="url(#accent)"/>
+  <text x="532" y="198" fill="#081118" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2">2. GOVERNANCE LAYER</text>
+  <text x="532" y="238" fill="#081118" font-family="Arial, sans-serif" font-size="20" font-weight="700">Policy checks</text>
+  <text x="532" y="266" fill="#081118" font-family="Arial, sans-serif" font-size="20" font-weight="700">Trust score and rings</text>
+  <text x="532" y="294" fill="#081118" font-family="Arial, sans-serif" font-size="20" font-weight="700">Quarantine and kill switch</text>
+  <text x="532" y="322" fill="#081118" font-family="Arial, sans-serif" font-size="20" font-weight="700">Audit and SRE controls</text>
+
+  <path d="M842 258H972" stroke="#F2B35D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M960 246L972 258L960 270" stroke="#F2B35D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="972" y="186" width="172" height="144" rx="22" fill="#081118" fill-opacity="0.86" stroke="#29404B"/>
+  <text x="1000" y="218" fill="#F2B35D" font-family="Arial, sans-serif" font-size="14" letter-spacing="2">3. OUTCOME</text>
+  <text x="1000" y="256" fill="#E8F1F4" font-family="Arial, sans-serif" font-size="19">Allow</text>
+  <text x="1000" y="284" fill="#E8F1F4" font-family="Arial, sans-serif" font-size="19">Block</text>
+  <text x="1000" y="312" fill="#E8F1F4" font-family="Arial, sans-serif" font-size="19">Contain</text>
+
+  <rect x="56" y="356" width="1088" height="36" rx="18" fill="url(#warn)"/>
+  <text x="82" y="380" fill="#081118" font-family="Arial, sans-serif" font-size="16" font-weight="700">The UI then explains the result through story, governance mechanics, OWASP coverage, and operations evidence.</text>
+</svg>

@@ -103,6 +103,7 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.76rem;
+  overflow-wrap: anywhere;
 }
 
 .hero-meta {
@@ -145,6 +146,11 @@ button {
   background: linear-gradient(135deg, var(--accent), #b6efe8);
   transition: transform 160ms ease, box-shadow 160ms ease;
   box-shadow: 0 10px 24px rgba(116, 209, 198, 0.2);
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 button:hover {
@@ -161,11 +167,16 @@ button.secondary {
   justify-content: space-between;
   gap: 1rem;
   padding: 1.4rem 1.4rem 0;
+  flex-wrap: wrap;
 }
 
 .section-head p {
   margin: 0;
   color: var(--muted);
+}
+
+.section-head > * {
+  min-width: 0;
 }
 
 .section-head.compact {
@@ -206,6 +217,8 @@ button.secondary {
   background: rgba(255, 255, 255, 0.06);
   color: var(--muted);
   font-size: 0.76rem;
+  line-height: 1.25;
+  text-align: center;
 }
 
 .guidance-panel {
@@ -266,7 +279,7 @@ button.secondary {
 
 .signal-grid {
   display: grid;
-  grid-template-columns: 1.1fr 1.4fr;
+  grid-template-columns: 1.15fr 1.35fr;
   gap: 1rem;
   padding: 1.4rem;
 }
@@ -278,6 +291,21 @@ button.secondary {
   border-radius: 18px;
 }
 
+.hero-copy,
+.hero-meta,
+.signal-card,
+.panellet,
+.architecture-node,
+.scenario-card,
+.event-card,
+.agent-card,
+.capability-card,
+.owasp-card,
+.anatomy-step,
+.metric-strip div {
+  min-width: 0;
+}
+
 .signal-card {
   padding: 1.2rem;
 }
@@ -285,25 +313,72 @@ button.secondary {
 .signal-focus h2 {
   margin: 0;
   font-family: "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  line-height: 1.18;
+}
+
+.hero h1,
+.hero h2,
+.section-head h2,
+.signal-focus h2,
+.scenario-card h3,
+.architecture-node h3,
+.event-title,
+.focus-copy,
+.agent-note,
+.agent-capabilities,
+.case-grid dd,
+.anatomy-step p,
+.event-card p,
+.capability-card p,
+.owasp-card p,
+.beat p,
+.tag,
+.pill,
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.scenario-card p,
+.architecture-node p,
+.section-head p,
+.focus-copy,
+.event-card p,
+.capability-card p,
+.owasp-card p,
+.anatomy-step p,
+.case-grid dd {
+  line-height: 1.55;
 }
 
 .metric-strip {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.8rem;
-  height: 100%;
 }
 
 .metric-strip div {
   padding: 0.95rem;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.03);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
 }
 
 .metric-strip strong {
   display: block;
   margin-top: 0.45rem;
   font-size: 1.35rem;
+  line-height: 1.15;
+}
+
+.metric-strip .label {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
 }
 
 .layer-switcher {
@@ -317,6 +392,7 @@ button.secondary {
   background: rgba(255, 255, 255, 0.06);
   color: var(--muted);
   box-shadow: none;
+  flex: 0 1 auto;
 }
 
 .layer-tab.active {
@@ -437,6 +513,7 @@ button.secondary {
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.02);
+  min-width: 0;
 }
 
 .case-grid .wide {
@@ -482,6 +559,7 @@ button.secondary {
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1rem;
+  align-items: flex-start;
 }
 
 .anatomy-header h3 {
@@ -537,6 +615,18 @@ button.secondary {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
+  align-items: flex-start;
+}
+
+.event-head strong,
+.agent-head div,
+.anatomy-header div {
+  min-width: 0;
+}
+
+.event-head span,
+.agent-metrics span {
+  flex-shrink: 0;
 }
 
 .agent-head p,
@@ -563,6 +653,10 @@ button.secondary {
   background: rgba(116, 209, 198, 0.14);
   color: var(--accent);
   font-size: 0.82rem;
+  line-height: 1.25;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
 }
 
 .pill-live {
@@ -615,6 +709,7 @@ button.secondary {
 
 .event-meta {
   font-size: 0.85rem;
+  overflow-wrap: anywhere;
 }
 
 .event-card.blocked,
@@ -646,7 +741,6 @@ button.secondary {
   .architecture-strip,
   .signal-grid,
   .scenario-grid,
-  .metric-strip,
   .layer-grid-story,
   .layer-grid-governance,
   .layer-grid-risk,
@@ -656,5 +750,40 @@ button.secondary {
   .agent-grid,
   .case-grid {
     grid-template-columns: 1fr;
+  }
+  
+  .metric-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .metric-strip,
+  .capability-grid,
+  .owasp-grid,
+  .agent-grid,
+  .anatomy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .event-head,
+  .agent-head,
+  .agent-metrics,
+  .anatomy-header {
+    flex-direction: column;
+  }
+
+  .eyebrow,
+  .label {
+    letter-spacing: 0.08em;
+  }
+
+  .layer-switcher {
+    flex-direction: column;
+  }
+
+  .layer-tab,
+  .controls button {
+    width: 100%;
   }
 }

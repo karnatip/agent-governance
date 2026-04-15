@@ -281,7 +281,7 @@ class DemoController:
         await self._append_event(
             lane="Runtime",
             title="Kill switch engaged",
-            detail="Vendor Relay was isolated after attempting to pull full member data across the trust boundary.",
+            detail="External Vendor Agent was isolated after attempting to pull full member data across the trust boundary.",
             severity="critical",
             verdict="BLOCKED",
         )

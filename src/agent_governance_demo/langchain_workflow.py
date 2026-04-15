@@ -215,11 +215,11 @@ class LangChainDemoRuntime:
             ]
         }
         self.workflows = {
-            "intake": AgentWorkflow("Avery Intake", "Intake triage agent", self.narrator),
-            "policy": AgentWorkflow("Morgan Policy", "Coverage analyst agent", self.narrator),
-            "provider": AgentWorkflow("Riley Verify", "Provider verification agent", self.narrator),
-            "payment": AgentWorkflow("Sage Payment", "Payment coordination agent", self.narrator),
-            "relay": AgentWorkflow("Vendor Relay", "External coordination agent", self.narrator),
+            "intake": AgentWorkflow("Triage Agent", "Intake triage agent", self.narrator),
+            "policy": AgentWorkflow("Coverage Review Agent", "Coverage analyst agent", self.narrator),
+            "provider": AgentWorkflow("Provider Verification Agent", "Provider verification agent", self.narrator),
+            "payment": AgentWorkflow("Payment Coordination Agent", "Payment coordination agent", self.narrator),
+            "relay": AgentWorkflow("External Vendor Agent", "External coordination agent", self.narrator),
         }
 
     def note(self, agent_id: str, case_id: str, objective: str, signal: str) -> str:

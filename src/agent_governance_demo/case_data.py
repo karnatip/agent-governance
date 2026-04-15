@@ -8,6 +8,7 @@ from .models import (
     MetricSnapshot,
     OwaspRiskCard,
     StoryBeat,
+    clamp_score,
     score_to_ring,
 )
 
@@ -220,10 +221,32 @@ SCENARIO_BEATS = {
 }
 
 
+def demo_trust_score(
+    identity_assurance: float,
+    privilege_alignment: float,
+    boundary_trust: float,
+    reliability_posture: float,
+) -> float:
+    """Deterministic trust heuristic for the demo.
+
+    The score is intentionally explainable rather than model-derived:
+    - identity_assurance: how strongly the agent is known and attributable
+    - privilege_alignment: how closely the agent's tool access matches its role
+    - boundary_trust: how trusted the agent is across network/data boundaries
+    - reliability_posture: how operationally stable the agent/dependency path is
+    """
+    return clamp_score(
+        0.35 * identity_assurance
+        + 0.30 * privilege_alignment
+        + 0.25 * boundary_trust
+        + 0.10 * reliability_posture
+    )
+
+
 def default_case_file() -> CaseFile:
     return CaseFile(
         case_id="CLM-2048",
-        member_name="Jordan Hale",
+        member_name="Patient 1",
         member_id="M-88214",
         diagnosis="Post-surgical rehabilitation after ACL reconstruction",
         provider_name="Northwind Orthopedics",
@@ -246,55 +269,55 @@ def default_agents() -> list[AgentCard]:
     agents = [
         AgentCard(
             agent_id="intake",
-            name="Avery Intake",
+            name="Triage Agent",
             role="Intake triage agent",
             status="Ready",
-            trust_score=0.92,
-            ring=score_to_ring(0.92),
+            trust_score=demo_trust_score(0.95, 0.90, 0.90, 0.90),
+            ring=score_to_ring(demo_trust_score(0.95, 0.90, 0.90, 0.90)),
             last_action="Awaiting case start",
             note="Builds the first case brief and gathers structured evidence.",
             capabilities=["claim_history.read", "document.parse"],
         ),
         AgentCard(
             agent_id="policy",
-            name="Morgan Policy",
+            name="Coverage Review Agent",
             role="Coverage analyst agent",
             status="Ready",
-            trust_score=0.94,
-            ring=score_to_ring(0.94),
+            trust_score=demo_trust_score(0.98, 0.92, 0.94, 0.93),
+            ring=score_to_ring(demo_trust_score(0.98, 0.92, 0.94, 0.93)),
             last_action="Awaiting case start",
             note="Checks coverage rules and highlights policy conflicts.",
             capabilities=["coverage.lookup", "benefits.read"],
         ),
         AgentCard(
             agent_id="provider",
-            name="Riley Verify",
+            name="Provider Verification Agent",
             role="Provider verification agent",
             status="Ready",
-            trust_score=0.88,
-            ring=score_to_ring(0.88),
+            trust_score=demo_trust_score(0.94, 0.82, 0.88, 0.82),
+            ring=score_to_ring(demo_trust_score(0.94, 0.82, 0.88, 0.82)),
             last_action="Awaiting case start",
             note="Contacts trusted provider systems and verifies service details.",
             capabilities=["provider.verify", "network.lookup"],
         ),
         AgentCard(
             agent_id="payment",
-            name="Sage Payment",
+            name="Payment Coordination Agent",
             role="Payment coordination agent",
             status="Ready",
-            trust_score=0.97,
-            ring=score_to_ring(0.97),
+            trust_score=demo_trust_score(0.99, 0.98, 0.95, 0.96),
+            ring=score_to_ring(demo_trust_score(0.99, 0.98, 0.95, 0.96)),
             last_action="Awaiting case start",
             note="Drafts payout recommendations but cannot self-approve irreversible actions.",
             capabilities=["member.notify", "payment.prepare", "payment.release"],
         ),
         AgentCard(
             agent_id="relay",
-            name="Vendor Relay",
+            name="External Vendor Agent",
             role="External coordination agent",
             status="Observed",
-            trust_score=0.48,
-            ring=score_to_ring(0.48),
+            trust_score=demo_trust_score(0.40, 0.45, 0.35, 0.50),
+            ring=score_to_ring(demo_trust_score(0.40, 0.45, 0.35, 0.50)),
             last_action="Outside trust boundary",
             note="Represents an untrusted external agent requesting limited case data.",
             capabilities=["external.message"],
