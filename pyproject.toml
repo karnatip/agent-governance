@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-governance-demo"
+version = "0.1.0"
+description = "UI-first LangChain demo for the Microsoft Agent Governance Toolkit"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = {text = "MIT"}
+authors = [
+  {name = "OpenAI Codex"}
+]
+dependencies = [
+  "agent-governance-toolkit[full]>=3.0.0",
+  "fastapi>=0.115,<1.0",
+  "langchain>=0.3,<0.4",
+  "langchain-ollama>=0.2,<0.3",
+  "uvicorn>=0.30,<0.31",
+]
+
+[project.scripts]
+agent-governance-demo = "agent_governance_demo.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

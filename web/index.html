@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Claims Governance Command Center</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <main class="shell">
+      <section class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">LangChain + Agent Governance Toolkit</p>
+          <h1>Claims Governance Command Center</h1>
+          <p id="scenario-summary" class="lede">
+            Pick a scenario to watch governed agents work a high-priority healthcare claim in real time.
+          </p>
+          <p id="demo-narrative" class="narrative"></p>
+        </div>
+        <div class="hero-meta">
+          <div class="statbox">
+            <span class="label">Toolkit status</span>
+            <strong id="toolkit-status">Loading...</strong>
+          </div>
+          <div class="statbox">
+            <span class="label">Model source</span>
+            <strong id="model-status">Loading...</strong>
+          </div>
+          <div class="statbox">
+            <span class="label">Run status</span>
+            <strong id="run-stage">Idle</strong>
+          </div>
+          <div class="statbox emphasis">
+            <span class="label">What to watch</span>
+            <strong id="current-focus">Loading...</strong>
+          </div>
+          <div class="controls">
+            <button id="reset-button" class="secondary">Reset demo</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Scenario Playback</h2>
+          <p id="banner-text">Ready for demo playback.</p>
+        </div>
+        <div id="scenario-grid" class="scenario-grid"></div>
+      </section>
+
+      <section class="panel architecture-panel">
+        <div class="section-head">
+          <h2>How The Toolkit Sits In The Flow</h2>
+          <p>LangChain drives the workflow. The governance layer evaluates every important action before it reaches tools or runtime.</p>
+        </div>
+        <div class="architecture-strip">
+          <article class="architecture-node">
+            <p class="eyebrow">1</p>
+            <h3>LangChain Agents</h3>
+            <p>Specialized agents plan work and request tools.</p>
+          </article>
+          <article class="architecture-node architecture-core">
+            <p class="eyebrow">2</p>
+            <h3>Governance Layer</h3>
+            <p>Policy, trust, runtime, audit, and SRE controls evaluate what happens next.</p>
+          </article>
+          <article class="architecture-node">
+            <p class="eyebrow">3</p>
+            <h3>Business Tools & Runtime</h3>
+            <p>Only approved actions reach tools, external systems, or containment paths.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel signal-panel">
+        <div class="signal-grid">
+          <article class="signal-card signal-focus">
+            <p class="eyebrow">Current focus</p>
+            <h2 id="signal-focus-title">Loading...</h2>
+            <p id="operator-takeaway" class="focus-copy"></p>
+          </article>
+          <article class="signal-card signal-metrics">
+            <div class="metric-strip">
+              <div>
+                <span class="label">Allowed</span>
+                <strong id="metric-allowed">0</strong>
+              </div>
+              <div>
+                <span class="label">Blocked</span>
+                <strong id="metric-blocked">0</strong>
+              </div>
+              <div>
+                <span class="label">Quarantined</span>
+                <strong id="metric-quarantined">0</strong>
+              </div>
+              <div>
+                <span class="label">Reliability</span>
+                <strong id="metric-reliability">Healthy</strong>
+              </div>
+              <div>
+                <span class="label">OWASP Live</span>
+                <strong id="metric-owasp-live">0</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel workspace-panel">
+        <div class="section-head">
+          <h2>Layered Workspace</h2>
+          <p>Switch mental models instead of scanning a long dashboard.</p>
+        </div>
+        <div class="layer-switcher" role="tablist" aria-label="Workspace layers">
+          <button class="layer-tab active" data-layer="story" type="button">Story Layer</button>
+          <button class="layer-tab" data-layer="governance" type="button">Governance Layer</button>
+          <button class="layer-tab" data-layer="risk" type="button">Risk Layer</button>
+          <button class="layer-tab" data-layer="operations" type="button">Operations Layer</button>
+        </div>
+
+        <div id="layer-story" class="layer-panel active">
+          <div class="layer-grid layer-grid-story">
+            <article class="focus-card panellet">
+              <p class="eyebrow">Why it matters</p>
+              <h2>Operator takeaway</h2>
+              <p id="current-focus-copy" class="focus-copy"></p>
+            </article>
+            <article class="flow-card panellet">
+              <div class="section-head compact">
+                <h2>Story Flow</h2>
+                <p>The demo explains itself as it runs.</p>
+              </div>
+              <div id="beat-list" class="beat-list"></div>
+            </article>
+            <article class="case-panel panellet">
+              <div class="section-head compact">
+                <h2>Case File</h2>
+                <span id="case-status" class="pill">High priority</span>
+              </div>
+              <dl id="case-file" class="case-grid"></dl>
+            </article>
+          </div>
+        </div>
+
+        <div id="layer-governance" class="layer-panel">
+          <div class="layer-grid layer-grid-governance">
+            <article class="anatomy-panel panellet">
+              <div class="section-head compact">
+                <h2>How Governance Worked</h2>
+                <p>The latest intervention is rendered as an explicit cause-and-effect chain.</p>
+              </div>
+              <div id="anatomy-panel" class="anatomy-panel-body"></div>
+            </article>
+            <article class="agents-panel panellet">
+              <div class="section-head compact">
+                <h2>Agent Roster</h2>
+                <p>Trust and execution posture update after every decision.</p>
+              </div>
+              <div id="agent-grid" class="agent-grid"></div>
+            </article>
+            <article class="decisions-panel panellet">
+              <div class="section-head compact">
+                <h2>Evidence History</h2>
+                <p>Compact history of evaluated actions, rules, and safe outcomes.</p>
+              </div>
+              <div id="decision-list" class="event-list"></div>
+            </article>
+          </div>
+        </div>
+
+        <div id="layer-risk" class="layer-panel">
+          <div class="layer-grid layer-grid-risk">
+            <article class="capabilities-panel panellet">
+              <div class="section-head compact">
+                <h2>Toolkit Coverage</h2>
+                <p>Live-highlighted capabilities show value in plain language.</p>
+              </div>
+              <div id="capability-grid" class="capability-grid"></div>
+            </article>
+            <article class="owasp-panel panellet">
+              <div class="section-head compact">
+                <h2>OWASP Agentic Top 10</h2>
+                <p>Platform coverage and live demonstration are separated clearly.</p>
+              </div>
+              <div id="owasp-grid" class="owasp-grid"></div>
+            </article>
+          </div>
+        </div>
+
+        <div id="layer-operations" class="layer-panel">
+          <div class="layer-grid layer-grid-operations">
+            <article class="timeline-panel panellet">
+              <div class="section-head compact">
+                <h2>Live Timeline</h2>
+                <p>Operator-facing playback of the case progression.</p>
+              </div>
+              <div id="timeline-list" class="event-list"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
